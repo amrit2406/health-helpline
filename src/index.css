@@ -1,0 +1,935 @@
+@import "tailwindcss";
+
+/* index.css */
+
+:root {
+  /* Global App Colors */
+  --bg-color: #ffffff; /* Light Mode: White */
+  --text-color: #0f172a; /* Light Mode: slate-900 */
+  --subtext-color: #475569; /* Light Mode: slate-600 */
+  --secondary-bg-color: #f8fafc; /* Light Mode: slate-50 (For section background) */
+
+  /* Button/Accent Colors (Lime/Blue) */
+  --primary-btn-bg: #4d7c0f; /* lime-700 */
+  --primary-btn-hover: #456f0e; /* lime-800 */
+  --secondary-btn-border: #1e3a8a; /* blue-800 */
+  --secondary-btn-text: #1e3a8a; /* blue-900 */
+  --secondary-btn-hover-bg: #eff6ff; /* blue-50 */
+
+  --card-bg-color: #ffffff; /* Light Mode: white */
+  --card-ring-color: #f1f5f9; /* Light Mode: slate-100 */
+  --card-hover-ring-color: #d9f99d; /* Light Mode: lime-300 */
+  --bullet-color: #84cc16; /* Light Mode: lime-500 */
+}
+
+[data-theme="dark"] {
+  /* Global App Colors */
+  --bg-color: #121212; /* Dark Mode: Deep Charcoal */
+  --text-color: #f0f0f0; /* Dark Mode: Light Gray */
+  --subtext-color: #a0a0a0; /* Dark Mode: Muted Gray */
+  --secondary-bg-color: #1f2937; /* Dark Mode: gray-800 (A slight lift from background) */
+
+  /* Button/Accent Colors (Lime/Blue) - Adjusted for Dark BG */
+  --primary-btn-bg: #84cc16; /* lime-500 */
+  --primary-btn-hover: #65a30d; /* lime-600 */
+  --secondary-btn-border: #60a5fa; /* blue-400 */
+  --secondary-btn-text: #60a5fa; /* blue-400 */
+  --secondary-btn-hover-bg: #374151; /* gray-700 */
+
+  --card-bg-color: #1f2937; /* Dark Mode: gray-800 */
+  --card-ring-color: #374151; /* Dark Mode: gray-700 */
+  --card-hover-ring-color: #4ade80; /* Dark Mode: emerald-400 */
+  --bullet-color: #4ade80; /* Dark Mode: emerald-500 */
+
+  --accent-color: #6eff67; 
+  --icon-bg-gradient: linear-gradient(to bottom right, #374151, #4b5563); 
+  --icon-color: #a7f3d0; 
+  --cta-gradient: linear-gradient(to right, #4ade80, #34d399);
+}
+
+/* Apply base colors to body */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.5s ease-in-out;
+}
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - service Section 
+   ========================================================== */
+
+
+/* Main Section Heading (text-slate-900 override) */
+[data-theme="dark"] .service-main-title {
+    color: #f3f4f6 !important; /* gray-100 or your chosen --text-color variable */
+}
+
+/* Also ensure the accent color inside the span is defined: */
+/* [data-theme="dark"] .service-main-title .text-lime-700 {
+    color: var(--accent-color) !important; 
+} */
+[data-theme="dark"] .service-title {
+    color: #f3f4f6 !important; 
+}
+/* Custom class for the service card container/background */
+[data-theme="dark"] .service-card-container {
+    background-color: var(--secondary-bg-color) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+}
+/* Custom class for the description text */
+[data-theme="dark"] .service-card-description {
+    color: var(--subtext-color) !important; 
+}
+[data-theme="dark"] .service-icon-bg {
+    border: 2px solid whitesmoke !important;
+}
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - About Section 
+   ========================================================== */
+
+/* 1. Section Background (bg-white) */
+[data-theme="dark"] .about-section-bg {
+    background-color: var(--bg-color) !important; 
+}
+
+/* 2. Main Titles (text-slate-900) */
+[data-theme="dark"] .about-main-title {
+    color: var(--text-color) !important;
+}
+
+/* 3. Body Text & Descriptions (text-slate-600, text-slate-500) */
+[data-theme="dark"] .about-body-text,
+[data-theme="dark"] .about-desc-text,
+[data-theme="dark"] .about-pill-desc {
+    color: var(--subtext-color) !important; 
+}
+
+/* 4. Mission Tag (bg-lime-50, text-lime-800, bg-lime-600) */
+[data-theme="dark"] .about-mission-tag {
+    background-color: #1a2e05 !important; /* dark lime background */
+    color: #bef264 !important; /* light lime text */
+}
+[data-theme="dark"] .about-mission-bullet {
+    background-color: #4ade80 !important; /* emerald-400 */
+}
+
+/* 5. Pillar Cards (bg-slate-50, border-slate-100, text-slate-900, text-slate-500) */
+[data-theme="dark"] .about-pill-card {
+    background-color: var(--secondary-bg-color) !important; /* gray-800 */
+    border-color: #374151 !important; /* gray-700 */
+}
+[data-theme="dark"] .about-pill-title {
+    color: var(--text-color) !important;
+}
+
+/* Pillar Hover States (We override the background and icon color) */
+/* Hover Lime */
+[data-theme="dark"] .about-pill-lime:hover {
+    background-color: #1a2e05 !important; 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+}
+/* Hover Blue */
+[data-theme="dark"] .about-pill-blue:hover {
+    background-color: #0c4a6e !important; 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+}
+/* Hover Teal */
+[data-theme="dark"] .about-pill-teal:hover {
+    background-color: #0d4e48 !important; 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+}
+
+/* 6. How It Works Steps */
+[data-theme="dark"] .about-step-line {
+    background-color: #374151 !important; /* gray-700 */
+}
+[data-theme="dark"] .about-step-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .about-step-desc {
+    color: #b3b3b3 !important;
+}
+
+/* Icon Container Border/Background */
+[data-theme="dark"] .about-step-icon-bg {
+    border-color: var(--bg-color) !important; /* Deep charcoal border */
+    background-color: #374151 !important; /* gray-700 for the icon block itself */
+}
+/* Icon Colors (Lime/Blue/Teal) - These are dynamic classes so we target them globally */
+[data-theme="dark"] .text-lime-500 { color: #84cc16 !important; } /* Reverting to light lime as an icon color */
+[data-theme="dark"] .text-blue-500 { color: #60a5fa !important; } /* blue-400 */
+[data-theme="dark"] .text-teal-500 { color: #2dd4bf !important; } /* teal-300 */
+
+/* 7. CTA Block (bg-slate-900, text-lime-400, text-white, bg-lime-500) */
+[data-theme="dark"] .about-cta-block {
+    background-color: #1f2937 !important; /* gray-800 */
+}
+[data-theme="dark"] .about-cta-subtitle {
+    color: #a7f3d0 !important; /* emerald-300 */
+}
+[data-theme="dark"] .about-cta-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .about-cta-button {
+    background-color: #4ade80 !important; /* emerald-400 */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .about-cta-button:hover {
+    background-color: #34d399 !important; /* emerald-500 */
+}
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - Why Choose Us Section 
+   ========================================================== */
+
+/* 1. Section Background (bg-slate-50) */
+[data-theme="dark"] .why-us-section-bg {
+    background-color: var(--bg-color) !important; /* gray-800 */
+}
+
+/* SVG Accent Layer */
+[data-theme="dark"] .why-us-bg-accent path {
+    fill: #1f2937 !important; /* A darker shade for the subtle background shape */
+    fill-opacity: 0.5 !important;
+}
+
+/* 2. Main Title Block */
+[data-theme="dark"] .why-us-main-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .why-us-main-accent-text {
+    color: var(--accent-color) !important; /* lime-600 to emerald-300 */
+}
+[data-theme="dark"] .why-us-desc-text {
+    color: var(--subtext-color) !important;
+}
+[data-theme="dark"] .why-us-tag {
+    background-color: #1a2e05 !important; /* dark lime */
+    color: #bef264 !important; /* light lime */
+    border-color: #3f6212 !important; /* dark lime ring */
+}
+
+/* 3. Regular Cards (Default: bg-white, text-slate-900, text-slate-600) */
+[data-theme="dark"] .why-us-regular-card {
+    background-color: #1f2937 !important; /* gray-800 */
+    border-color: #374151 !important; /* gray-700 ring */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+}
+[data-theme="dark"] .why-us-regular-card:hover {
+    border-color: var(--card-hover-ring-color) !important; /* emerald-400 */
+}
+[data-theme="dark"] .why-us-regular-card .why-us-card-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .why-us-regular-card .why-us-card-desc {
+    color: var(--subtext-color) !important;
+}
+
+/* Regular Card Icon Containers (Need to override text-COLOR and bg-COLOR dynamically) */
+
+/* Blue/PhoneCall: text-blue-600 bg-blue-50/70 */
+[data-theme="dark"] .text-blue-600.bg-blue-50\/70 {
+    color: #60a5fa !important; /* blue-400 */
+    background-color: #1e3a8a !important; /* blue-800 */
+}
+/* Teal/Home: text-teal-600 bg-teal-50/70 */
+[data-theme="dark"] .text-teal-600.bg-teal-50\/70 {
+    color: #5eead4 !important; 
+    background-color: #0f766e !important; /* teal-700 */
+}
+/* Lime/ShieldCheck: text-lime-600 bg-lime-50/70 */
+[data-theme="dark"] .text-lime-600.bg-lime-50\/70 {
+    color: #bef264 !important; /* lime-300 */
+    background-color: #3f6212 !important; /* lime-800 */
+}
+/* Purple/HeartHandshake: text-purple-600 bg-purple-50/70 */
+[data-theme="dark"] .text-purple-600.bg-purple-50\/70 {
+    color: #c084fc !important; /* purple-400 */
+    background-color: #581c87 !important; /* purple-800 */
+}
+/* Orange/Activity: text-orange-600 bg-orange-50/70 */
+[data-theme="dark"] .text-orange-600.bg-orange-50\/70 {
+    color: #fb923c !important; /* orange-400 */
+    background-color: #9a3412 !important; /* orange-900 */
+}
+
+
+/* 4. Featured Card (Default: bg-slate-900, text-white, text-slate-300, ring-red-500, shadow-red-500/30) */
+
+/* Background/Ring/Shadow */
+[data-theme="dark"] .why-us-featured-card {
+    background-color: #121212 !important; /* Deep charcoal for emphasis */
+    border-color: #ef4444 !important; /* red-500 ring stays the same */
+    box-shadow: 0 20px 25px -5px rgba(239, 68, 68, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2); /* Darker shadow */
+}
+/* Corner Accent */
+[data-theme="dark"] .why-us-featured-accent-corner {
+    background-color: #dc2626 !important; /* red-600 */
+}
+
+/* Text & Subtitle */
+[data-theme="dark"] .why-us-featured-card .why-us-card-title {
+    color: var(--text-color) !important; /* Light text */
+}
+[data-theme="dark"] .why-us-featured-subtitle {
+    color: #f87171 !important; /* red-400 stays bright */
+}
+[data-theme="dark"] .why-us-featured-tagline,
+[data-theme="dark"] .why-us-featured-card .why-us-card-desc {
+    color: var(--subtext-color) !important;
+}
+
+/* Icon (bg-red-600) */
+[data-theme="dark"] .why-us-featured-icon-bg {
+    background-color: #dc2626 !important; /* red-600 */
+}
+
+/* Button (bg-red-500) */
+[data-theme="dark"] .why-us-featured-button {
+    background-color: #ef4444 !important; /* red-500 */
+}
+[data-theme="dark"] .why-us-featured-button:hover {
+    background-color: #b91c1c !important; /* red-700 */
+}
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - FAQ Section 
+   ========================================================== */
+
+/* 1. Section Background (bg-white) */
+[data-theme="dark"] .faq-section-bg {
+    background-color: var(--bg-color) !important;
+}
+
+/* 2. Main Title Block */
+[data-theme="dark"] .faq-tag {
+    background-color: #1a2e05 !important; /* dark lime */
+    color: #bef264 !important; /* light lime */
+    border-color: #3f6212 !important; /* dark lime ring */
+}
+[data-theme="dark"] .faq-main-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .faq-main-desc {
+    color: var(--subtext-color) !important;
+}
+
+
+/* 3. FAQ Accordion Items */
+
+/* Default/Closed Item (bg-white, border-slate-100) */
+[data-theme="dark"] .faq-item-container {
+    background-color: var(--secondary-bg-color) !important; /* gray-800 */
+    border-color: #374151 !important; /* gray-700 */
+}
+[data-theme="dark"] .faq-item-container:hover {
+    border-color: #84cc16 !important; /* light lime on hover */
+}
+/* Default Question Text (text-slate-800) */
+[data-theme="dark"] .faq-question {
+    color: var(--text-color) !important;
+}
+
+/* Active/Open Item State (border-lime-500, bg-white, shadow-lime-500/10) */
+[data-theme="dark"] .faq-item-open {
+    background-color: var(--secondary-bg-color) !important; /* Maintain background */
+    border-color: #bef264 !important; /* light lime border */
+    box-shadow: 0 10px 15px -3px rgba(134, 239, 172, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+/* Active Question Text (text-lime-700) */
+[data-theme="dark"] .faq-question-active {
+    color: var(--accent-color) !important; /* emerald-400 */
+}
+
+/* Answer Content */
+/* Answer Border (border-slate-100) */
+[data-theme="dark"] .faq-answer-border {
+    border-color: #374151 !important;
+}
+/* Answer Text (text-slate-600) */
+[data-theme="dark"] .faq-answer-text {
+    color: var(--subtext-color) !important;
+}
+
+/* Chevron Icon */
+/* Chevron Default (bg-slate-100, text-slate-600) */
+[data-theme="dark"] .faq-chevron {
+    background-color: #374151 !important; /* gray-700 */
+    color: var(--subtext-color) !important;
+}
+/* Chevron Hover/Group Hover (group-hover:bg-lime-100) */
+[data-theme="dark"] .faq-item-container:hover .faq-chevron {
+    background-color: #3f6212 !important; /* dark lime on hover */
+    color: #f0fdf4 !important; /* light text */
+}
+/* Chevron Active (bg-lime-500, text-white) */
+[data-theme="dark"] .faq-chevron-active {
+    background-color: var(--accent-color) !important; /* emerald-400 */
+    color: #1f2937 !important; /* Dark text for contrast */
+}
+
+
+/* 4. CTA Cards */
+
+/* CTA 1: Dark Card (bg-slate-900, text-white, text-slate-300) */
+[data-theme="dark"] .faq-cta-dark {
+    background-color: var(--bg-color) !important; /* black/charcoal */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .faq-cta-title-dark {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .faq-cta-desc-dark {
+    color: var(--subtext-color) !important;
+}
+/* Icon (text-lime-400) */
+[data-theme="dark"] .faq-cta-icon-dark {
+    color: var(--accent-color) !important;
+}
+/* Button (bg-lime-500, text-slate-900) */
+[data-theme="dark"] .faq-cta-button-dark {
+    background-color: var(--accent-color) !important;
+    color: #1f2937 !important; /* Dark text on bright button */
+}
+[data-theme="dark"] .faq-cta-button-dark:hover {
+    background-color: #10b981 !important; /* Emerald 500 */
+}
+
+/* CTA 2: Light Card (bg-slate-50, border-slate-200, text-slate-800, text-slate-600) */
+[data-theme="dark"] .faq-cta-light {
+    background-color: var(--secondary-bg-color) !important; /* gray-800 */
+    border-color: #374151 !important;
+}
+[data-theme="dark"] .faq-cta-title-light {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .faq-cta-desc-light {
+    color: var(--subtext-color) !important;
+}
+/* Icon (text-blue-600) */
+[data-theme="dark"] .faq-cta-icon-light {
+    color: #60a5fa !important; /* blue-400 */
+}
+/* Link (text-blue-600) */
+[data-theme="dark"] .faq-cta-link-light {
+    color: #60a5fa !important;
+}
+[data-theme="dark"] .faq-cta-link-light:hover {
+    color: #3b82f6 !important; /* blue-500 */
+}
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - Contact Section 
+   ========================================================== */
+
+/* 1. Section Background (bg-white) */
+[data-theme="dark"] .contact-section-bg {
+    background-color: var(--bg-color) !important;
+}
+
+/* Background Radial Accent (bg-lime-500/10) */
+[data-theme="dark"] .contact-radial-accent > div {
+    background-color: var(--accent-color-dark) !important; /* A darker version of emerald/lime */
+    opacity: 0.05 !important;
+}
+
+/* 2. Left Column: Text & Headings */
+[data-theme="dark"] .contact-tag {
+    background-color: #1a2e05 !important; /* dark lime */
+    color: #bef264 !important; /* light lime */
+    border-color: #3f6212 !important; /* dark lime ring */
+}
+[data-theme="dark"] .contact-main-title,
+[data-theme="dark"] .contact-detail-text {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .contact-accent-title {
+    color: var(--accent-color) !important;
+}
+[data-theme="dark"] .contact-main-desc,
+[data-theme="dark"] .contact-detail-label,
+[data-theme="dark"] .contact-detail-note,
+[data-theme="dark"] .contact-phone-note {
+    color: var(--subtext-color) !important;
+}
+
+/* Primary Phone CTA (bg-lime-600, text-white/lime-100) */
+[data-theme="dark"] .contact-phone-cta {
+    background-color: #166534 !important; /* Darker green */
+    box-shadow: 0 20px 25px -5px rgba(22, 101, 52, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+}
+[data-theme="dark"] .contact-phone-cta:hover {
+    background-color: #14532d !important; /* Even darker green on hover */
+}
+[data-theme="dark"] .contact-phone-subtitle {
+    color: #a7f3d0 !important; /* Light teal/lime text */
+}
+[data-theme="dark"] .contact-phone-number {
+    color: #ffffff !important;
+}
+/* Icon BG (bg-white/20) */
+[data-theme="dark"] .contact-phone-icon-bg {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Secondary Details Icons (bg-slate-100, text-lime-700/slate-700) */
+[data-theme="dark"] .contact-icon-bg {
+    background-color: #374151 !important; /* gray-700 */
+}
+[data-theme="dark"] .contact-icon-accent-1 { /* Clock icon */
+    color: var(--accent-color) !important; /* Emerald-400 */
+}
+[data-theme="dark"] .contact-icon-accent-2 { /* Mail/Map icons */
+    color: var(--subtext-color) !important; /* Light gray */
+}
+
+
+/* 3. Right Column: Form Card */
+
+/* Form Card Container (bg-slate-50, shadow-slate-200/50, ring-slate-100) */
+[data-theme="dark"] .contact-form-card {
+    background-color: var(--secondary-bg-color) !important; /* gray-800 */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    border-color: #374151 !important;
+}
+[data-theme="dark"] .contact-form-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .contact-form-desc,
+[data-theme="dark"] .contact-form-note {
+    color: var(--subtext-color) !important;
+}
+[data-theme="dark"] .contact-form-label {
+    color: #9ca3af !important; /* gray-400 */
+}
+
+/* Form Inputs (bg-white, border-slate-300, text-slate-900, placeholder:text-slate-400) */
+[data-theme="dark"] .contact-form-input {
+    background-color: #1f2937 !important; /* gray-900 */
+    border-color: #4b5563 !important; /* gray-600 */
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .contact-form-input::placeholder {
+    color: #6b7280 !important; /* gray-500 */
+}
+[data-theme="dark"] .contact-form-input:focus {
+    border-color: var(--accent-color) !important; /* Emerald-400 on focus */
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2) !important;
+}
+/* Select Option Text (This ensures the dropdown text is readable) */
+[data-theme="dark"] .contact-form-input option {
+    background-color: #1f2937 !important;
+    color: var(--text-color) !important;
+}
+
+
+/* Submit Button (bg-lime-600) */
+[data-theme="dark"] .contact-form-submit-btn {
+    background-color: var(--accent-color) !important;
+    color: #1f2937 !important; /* Dark text for contrast */
+    box-shadow: 0 10px 15px -3px rgba(52, 211, 153, 0.3);
+}
+[data-theme="dark"] .contact-form-submit-btn:hover {
+    background-color: #10b981 !important; /* Emerald 500 */
+}
+
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - Booking Page 
+   ========================================================== */
+
+/* Page Background (bg-gradient-to-br from-slate-50 to-slate-100) */
+[data-theme="dark"] .booking-page-bg {
+    background: var(--bg-color) !important;
+}
+
+/* Page Titles and Subtitles */
+[data-theme="dark"] .booking-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .booking-subtitle {
+    color: var(--subtext-color) !important;
+}
+
+/* 1. Success Message Card */
+[data-theme="dark"] .booking-success-card {
+    background-color: var(--secondary-bg-color) !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .booking-success-icon-bg {
+    background-color: #1f2937 !important; /* Slate-800 */
+    border: 2px solid var(--accent-color);
+}
+[data-theme="dark"] .booking-success-icon-bg svg {
+    color: var(--accent-color) !important;
+}
+[data-theme="dark"] .booking-success-title {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .booking-success-text {
+    color: var(--subtext-color) !important;
+}
+[data-theme="dark"] .booking-new-btn {
+    background-color: var(--accent-color) !important;
+    color: #1f2937 !important;
+    box-shadow: 0 4px 6px -1px rgba(52, 211, 153, 0.4);
+}
+[data-theme="dark"] .booking-new-btn:hover {
+    background-color: #10b981 !important; /* Emerald 500 */
+}
+[data-theme="dark"] .booking-back-btn {
+    background-color: #1f2937 !important; /* Slate-800 */
+    border-color: #475569 !important; /* Slate-600 */
+    color: var(--subtext-color) !important;
+}
+[data-theme="dark"] .booking-back-btn:hover {
+    background-color: #374151 !important; /* Slate-700 */
+}
+
+
+/* 2. Form Card Container */
+[data-theme="dark"] .booking-form-card {
+    background-color: var(--secondary-bg-color) !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* 2a. Left Sidebar (Gradient from-lime-600 to-lime-800) */
+[data-theme="dark"] .booking-sidebar-bg {
+    background: linear-gradient(to bottom right, #059618, #047819) !important; /* Darker, more Teal/Emerald gradient */
+}
+[data-theme="dark"] .booking-sidebar-info {
+    color: #ffffff !important;
+}
+[data-theme="dark"] .booking-sidebar-desc {
+    color: #c4fde2 !important; /* Light accent text */
+}
+
+/* 2b. Form Area */
+[data-theme="dark"] .booking-form-area {
+    background-color: var(--secondary-bg-color) !important;
+}
+[data-theme="dark"] .booking-form-label {
+    color: #9ca3af !important; /* gray-400 */
+}
+
+/* Input Fields (bg-slate-50, border-slate-300, text-slate-900) */
+[data-theme="dark"] .booking-form-input {
+    background-color: #1f2937 !important; /* gray-900 */
+    border-color: #4b5563 !important; /* gray-600 */
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .booking-form-input:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.4) !important;
+}
+/* Select option text color adjustment */
+[data-theme="dark"] .booking-form-input option {
+    background-color: #1f2937 !important;
+    color: var(--text-color) !important;
+}
+
+/* Input Icons (text-slate-400) */
+[data-theme="dark"] .booking-input-icon svg,
+[data-theme="dark"] .booking-input-icon-top svg {
+    color: #6b7280 !important; /* gray-500 */
+}
+
+
+/* Form Buttons */
+/* Submit Button (from-lime-600 to-lime-700) */
+[data-theme="dark"] .booking-submit-btn {
+    background: linear-gradient(to right, var(--accent-color), #059669) !important;
+    color: #1f2937 !important;
+    box-shadow: 0 4px 6px -1px rgba(52, 211, 153, 0.4);
+}
+[data-theme="dark"] .booking-submit-btn:hover {
+    background: linear-gradient(to right, #10b981, #059669) !important;
+}
+[data-theme="dark"] .booking-submit-btn:disabled {
+     background: linear-gradient(to right, #047857, #065f46) !important; /* Darker disabled state */
+}
+
+/* Cancel Button (bg-white border-slate-300 text-slate-700) */
+[data-theme="dark"] .booking-cancel-btn {
+    background-color: #1f2937 !important; /* Slate-800 */
+    border-color: #475569 !important; /* Slate-600 */
+    color: var(--subtext-color) !important;
+}
+[data-theme="dark"] .booking-cancel-btn:hover {
+    background-color: #374151 !important; /* Slate-700 */
+}
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - Login Page
+   ========================================================== */
+
+/* Page Background (bg-slate-50) */
+[data-theme="dark"] .login-page-bg {
+    background-color: var(--bg-color) !important;
+}
+
+/* Main Card Container (bg-white, shadow-2xl) */
+[data-theme="dark"] .login-card {
+    background-color: var(--secondary-bg-color) !important;
+    box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.5),
+        0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid #374151; /* Slate-700 */
+}
+
+/* 1. Left Sidebar (Branding Panel) */
+/* Gradient (from-lime-600 to-green-700) */
+[data-theme="dark"] .login-sidebar-bg {
+    background: linear-gradient(
+        to bottom right,
+        var(--accent-color),
+        #047857
+    ) !important;
+}
+
+[data-theme="dark"] .login-sidebar-title,
+[data-theme="dark"] .login-sidebar-text,
+[data-theme="dark"] .login-sidebar-footer {
+    color: white !important;
+}
+
+/* 2. Right Form Panel */
+[data-theme="dark"] .login-form-panel {
+    background-color: var(--secondary-bg-color) !important;
+}
+
+[data-theme="dark"] .login-title {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .login-subtitle {
+    color: var(--subtext-color) !important;
+    border-color: #374151 !important;
+}
+
+/* Input Fields */
+[data-theme="dark"] .login-label {
+    color: #9ca3af !important; /* gray-400 */
+}
+
+[data-theme="dark"] .login-input-container {
+    background-color: #1f2937 !important; /* slate-800 */
+    border-color: #4b5563 !important; /* slate-600 */
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .login-input-container:focus-within {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2) !important;
+}
+
+[data-theme="dark"] .login-input-field {
+    color: var(--text-color) !important;
+    background-color: transparent !important;
+}
+
+[data-theme="dark"] .login-input-field::placeholder {
+    color: #6b7280 !important; /* gray-500 */
+}
+
+[data-theme="dark"] .login-input-icon {
+    color: var(--accent-color) !important;
+}
+
+/* Controls */
+[data-theme="dark"] .login-checkbox-label {
+    color: var(--subtext-color) !important;
+}
+
+[data-theme="dark"] .login-checkbox {
+    border-color: #4b5563 !important;
+    background-color: #1f2937 !important;
+    color: var(--accent-color) !important;
+}
+
+/* Forgot Password Button */
+[data-theme="dark"] .login-forgot-btn {
+    color: var(--accent-color) !important;
+}
+
+[data-theme="dark"] .login-forgot-btn:hover {
+    color: #10b981 !important; /* Hover accent */
+}
+
+/* Submit Button (bg-lime-600) */
+[data-theme="dark"] .login-submit-btn {
+    background: var(--accent-color) !important;
+    color: #1f2937 !important;
+    box-shadow: 
+        0 10px 15px -3px rgba(52, 211, 153, 0.4),
+        0 4px 6px -4px rgba(52, 211, 153, 0.4) !important;
+}
+
+[data-theme="dark"] .login-submit-btn:hover {
+    background-color: #10b981 !important;
+    box-shadow: 
+        0 10px 15px -3px rgba(52, 211, 153, 0.6),
+        0 4px 6px -4px rgba(52, 211, 153, 0.6) !important;
+}
+
+[data-theme="dark"] .login-submit-btn:disabled {
+    background-color: #475569 !important; /* slate-600 */
+}
+
+/* Footer Text */
+[data-theme="dark"] .login-footer-text {
+    color: #6b7280 !important; /* gray-500 */
+}
+
+
+/* ==========================================================
+   DARK MODE OVERRIDES - Sign Up Page
+   ========================================================== */
+
+/* Page Background (bg-slate-50) */
+[data-theme="dark"] .signup-page-bg {
+    background-color: var(--bg-color) !important;
+}
+
+/* Main Card Container (bg-white, shadow-2xl) */
+[data-theme="dark"] .signup-card {
+    background-color: var(--secondary-bg-color) !important;
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.5),
+        0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid #374151; /* Slate-700 */
+}
+
+/* 1. Left Sidebar (Branding Panel) */
+[data-theme="dark"] .signup-sidebar-bg {
+    background: linear-gradient(
+        to bottom right,
+        var(--accent-color),
+        #047857
+    ) !important;
+}
+
+[data-theme="dark"] .signup-brand-text,
+[data-theme="dark"] .signup-sidebar-title,
+[data-theme="dark"] .signup-sidebar-text,
+[data-theme="dark"] .signup-sidebar-footer {
+    color: white !important;
+}
+
+/* 2. Right Form Panel */
+[data-theme="dark"] .signup-form-panel {
+    background-color: var(--secondary-bg-color) !important;
+}
+
+[data-theme="dark"] .signup-title {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .signup-subtitle {
+    color: var(--subtext-color) !important;
+    border-color: #374151 !important;
+}
+
+/* Error Message Display */
+[data-theme="dark"] .signup-error {
+    background-color: #374151 !important;
+    color: #f87171 !important; /* Red-400 */
+    border: 1px solid #4b5563; /* Slate-600 */
+}
+
+/* Terms Checkbox */
+[data-theme="dark"] .signup-terms-label {
+    color: var(--subtext-color) !important;
+}
+
+[data-theme="dark"] .signup-terms-label a {
+    color: var(--accent-color) !important;
+}
+
+[data-theme="dark"] .signup-terms-label a:hover {
+    color: #10b981 !important;
+}
+
+/* Submit Button */
+[data-theme="dark"] .signup-submit-btn {
+    background: var(--accent-color) !important;
+    color: #1f2937 !important;
+    box-shadow:
+        0 10px 15px -3px rgba(52, 211, 153, 0.4),
+        0 4px 6px -4px rgba(52, 211, 153, 0.4) !important;
+}
+
+[data-theme="dark"] .signup-submit-btn:hover {
+    background-color: #10b981 !important;
+    box-shadow:
+        0 10px 15px -3px rgba(52, 211, 153, 0.6),
+        0 4px 6px -4px rgba(52, 211, 153, 0.6) !important;
+}
+
+[data-theme="dark"] .signup-submit-btn:disabled {
+    background-color: #475569 !important; /* Slate-600 */
+}
+
+/* Footer Text & Link */
+[data-theme="dark"] .signup-footer-text {
+    color: var(--subtext-color) !important;
+}
+
+[data-theme="dark"] .signup-link-btn {
+    color: var(--accent-color) !important;
+}
+
+[data-theme="dark"] .signup-link-btn:hover {
+    color: #10b981 !important;
+}
+
+/* -------------------------------
+   Reused Login Input Styles
+   ------------------------------- */
+
+/* Input Label */
+[data-theme="dark"] .login-label {
+    color: #9ca3af !important; /* gray-400 */
+}
+
+/* Input Container */
+[data-theme="dark"] .login-input-container {
+    background-color: #1f2937 !important;
+    border-color: #4b5563 !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .login-input-container:focus-within {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2) !important;
+}
+
+/* Input Field */
+[data-theme="dark"] .login-input-field {
+    color: var(--text-color) !important;
+    background-color: transparent !important;
+}
+
+[data-theme="dark"] .login-input-field::placeholder {
+    color: #6b7280 !important;
+}
+
+/* Input Icon */
+[data-theme="dark"] .login-input-icon {
+    color: var(--accent-color) !important;
+}
+
+/* Checkbox */
+[data-theme="dark"] .login-checkbox {
+    border-color: #4b5563 !important;
+    background-color: #1f2937 !important;
+    color: var(--accent-color) !important;
+}
